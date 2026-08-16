@@ -1,0 +1,11 @@
+11:25:11 gaballa@mizuki mini-docker ±|master ✗|→ sudo sysctl -w kernel.unprivileged_userns_clone=1
+sysctl: cannot stat /proc/sys/kernel/unprivileged_userns_clone: No such file or directory
+
+
+I need to give my os the ability to have unprivilged user namespaces.
+
+probably go into my nixos config and do:
+
+boot.kernel.sysctl = {
+  "kernel.unprivileged_userns_clone" = 1;
+}
